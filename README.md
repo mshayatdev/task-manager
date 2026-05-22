@@ -1,59 +1,135 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Task Manager Laravel App
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based task management system with role-based access control, task assignment, and dashboard reporting.
 
-## About Laravel
+## Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This project is a task manager built with Laravel 12. It supports:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- User authentication and authorization
+- Admin, manager, and normal user roles
+- Task creation, assignment, editing, and deletion
+- Dashboard task statistics
+- Task status updates and priority management
+- User management for admin users
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Key Features
 
-## Learning Laravel
+- **Roles**
+  - `admin`: full access to tasks and users
+  - `manager`: can create tasks, manage own tasks, assign regular users
+  - `user`: can view and update tasks assigned to them
+- **Tasks**
+  - title, description, status, priority, assignee, due date
+  - CRUD operations via resource routes
+- **Dashboard**
+  - shows task counts for pending, in progress, and completed tasks
+- **Security**
+  - protected routes under authentication
+  - policy-based authorization for task actions
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Architecture
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+The application is structured using Laravel conventions with the following notable layers:
 
-## Laravel Sponsors
+- `app/Http/Controllers` — handles request flow for tasks, dashboard, users, and profile
+- `app/Models` — `User`, `Task`, and `ActivityLog`
+- `app/Services` — business logic for task and user operations
+- `app/Repositories` — data access abstraction (task and user repositories)
+- `app/Policies` — authorization rules for task actions
+- `database/migrations` — schema definitions for users, tasks, activity logs, notifications
+- `database/seeders` — seeded admin, manager, and normal user accounts
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Setup Instructions
 
-### Premium Partners
+1. Clone the repository
+2. Install PHP dependencies:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+composer install
+```
 
-## Contributing
+3. Copy environment file and generate application key:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+copy .env.example .env
+php artisan key:generate
+```
 
-## Code of Conduct
+4. Run migrations and seed data:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan migrate --seed
+```
 
-## Security Vulnerabilities
+5. Install frontend dependencies and build assets:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+npm install
+npm run build
+```
+
+6. Start the application:
+
+```bash
+php artisan serve
+```
+
+Then open the URL shown in the terminal.
+
+## Default Seeded Accounts
+
+Use these accounts to log in and test role-specific behavior:
+
+- Admin: `admin@test.com` / `password`
+- Manager: `manager@test.com` / `password`
+- User: `user@test.com` / `password`
+
+## Important Routes
+
+- `/dashboard` — task summary dashboard
+- `/tasks` — task list and management
+- `/tasks/create` — create new task (admin/manager only)
+- `/tasks/{task}` — view task detail
+- `/tasks/{task}/edit` — edit task
+- `/users` — manage users (admin only)
+- `/profile` — edit authenticated user profile
+
+## Usage Notes
+
+- Admins can manage users and delete any task.
+- Managers can create tasks, assign them to regular users, and update tasks they created.
+- Regular users can view and update tasks assigned to them.
+- Task statuses supported: `pending`, `in_progress`, `completed`.
+- Task priorities supported: `low`, `medium`, `high`.
+
+## Running Locally
+
+For development with hot reloading:
+
+```bash
+npm run dev
+```
+
+For tests:
+
+```bash
+php artisan test
+```
+
+## Dependencies
+
+- PHP 8.2+
+- Laravel Framework 12
+- MySQL / SQLite / PostgreSQL
+- Tailwind CSS, Vite, Alpine.js
+
+## Notes
+
+- Authentication routes are provided by Laravel Breeze.
+- The task manager uses policy-based authorization with `TaskPolicy`.
+- Activity logs are recorded for significant task events and user actions.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is licensed under the MIT License.
